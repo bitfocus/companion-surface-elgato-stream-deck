@@ -67,12 +67,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@companion-surface/base@npm:1.5.0-nightly-main-20261014-213444-0afe929":
-  version: 1.5.0-nightly-main-20261014-213444-0afe929
-  resolution: "@companion-surface/base@npm:1.5.0-nightly-main-20261014-213444-0afe929"
+"@companion-surface/base@npm:1.5.0-nightly-main-20261121-120808-81ceb81":
+  version: 1.5.0-nightly-main-20261121-120808-81ceb81
+  resolution: "@companion-surface/base@npm:1.5.0-nightly-main-20261121-120808-81ceb81"
   dependencies:
-    zod: "npm:^4.4.3"
-  checksum: 10c0/dee56b669e20b1bbc8d493eacf5a61feb1e6315a55409850d9fedb0adf6e7f2908d8bcbdc99ed309b7a66df6e84a6f5f8e7bbdcb95ba429c0726b56ab41b9f37
+    zod: "npm:^4.6.7"
+  checksum: 10c0/8f06f129e93588b90920994c708d497c405240edc70ec27f5dbd14aff3b58499eedc14216ee288a90d6373d35b15b1687694b03ffa31c7b56dbba38b068b5fc6
   languageName: node
   linkType: hard
 
@@ -750,7 +750,7 @@ __metadata:
   resolution: "companion-surface-elgato-stream-deck@workspace:."
   dependencies:
     "@companion-module/tools": "npm:^3.2.0"
-    "@companion-surface/base": "npm:1.5.0-nightly-main-20261014-213444-0afe929"
+    "@companion-surface/base": "npm:1.5.0-nightly-main-20261121-120808-81ceb81"
     "@elgato-stream-deck/node": "npm:^7.9.0"
     "@elgato-stream-deck/tcp": "npm:^7.9.0"
     "@julusian/jpeg-turbo": "npm:^3.1.0"
@@ -2009,7 +2009,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zod@npm:^4.4.3":
+"zod@npm:^4.6.7":
   version: 4.6.7
   resolution: "zod@npm:4.6.7"
   checksum: 10c0/4ce2eb14034317b7254e347ca37b5ad591cf8333147030cf05b9b5d31692d45073f7f2747aa50cf8c6b29012194d2b22978cecc89969cf34a0d18e89d0ee7d7b
