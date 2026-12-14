@@ -20,6 +20,12 @@ Occasionally Elgato releases new revisions without notice, so some new devices m
 
 We recommend connecting Stream Decks without the Elgato software. If you use the Elgato software, all Stream Decks will display the same buttons; connecting directly allows each to be different. See the surfaces settings to choose between modes.
 
+### Tint
+
+You can tint everything Companion draws on the screens of a Stream Deck, for example to match a monitor set to a warm colour temperature. Set `Tint` in the surface settings to an expression giving a colour such as `'#ffb86e'`, or to a variable containing one. The image of each button is multiplied by that colour, so `#ffb86e` keeps all of the red, 72% of the green and 43% of the blue. The images are redrawn when the variable changes.
+
+Leave it empty for no tint. LEDs, and the card shown while Companion is starting, are not tinted.
+
 ### Stream Deck +
 
 The Stream Deck + has rotary encoders and a touch strip.
