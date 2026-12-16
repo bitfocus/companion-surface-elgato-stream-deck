@@ -150,15 +150,29 @@ const StreamDeckPlugin: SurfacePlugin<SomeStreamDeckDeviceInfo> = {
 				modelId: declaredModelFor(streamdeck.modelInfo.id),
 				pincodeMap: generatePincodeMap(streamdeck.modelInfo.id),
 				configFields: null,
-				transferVariables: streamdeck.modelInfo.features.nfcReader
-					? [
-							{
-								id: 'nfc',
-								type: 'input',
-								name: 'Last read NFC tag',
-							},
-						]
-					: undefined,
+				transferVariables: [
+					// The pedal has no screen to tint
+					...(streamdeck.modelInfo.id !== DeviceModelId.PEDAL
+						? [
+								{
+									id: 'tint',
+									type: 'output' as const,
+									name: 'Tint',
+									description:
+										"How much of the images' red, green and blue to keep, such as '#ffb86e'. Leave empty for no tint",
+								},
+							]
+						: []),
+					...(streamdeck.modelInfo.features.nfcReader
+						? [
+								{
+									id: 'nfc',
+									type: 'input' as const,
+									name: 'Last read NFC tag',
+								},
+							]
+						: []),
+				],
 				canChangePage:
 					streamdeck.modelInfo.id === DeviceModelId.PLUS_XL || streamdeck.modelInfo.id === DeviceModelId.PLUS
 						? { label: 'Horizontal Swipe Changes Page' }
