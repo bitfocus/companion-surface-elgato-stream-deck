@@ -16,6 +16,7 @@ import { getControlId, getControlIdFromXy, matchOffsetByControlId } from './util
 import { checkForFirmwareUpdatesForSurface } from './firmware.js'
 import { StreamDeckTcp } from '@elgato-stream-deck/tcp'
 import { getLcdCellRegion, MIN_LED_RING_STEPS } from './surface-schema.js'
+import { TintedDraws } from './tint.js'
 
 /**
  * Perceptual gamma curve for the encoder LED rings.
@@ -52,6 +53,8 @@ export class StreamDeckWrapper implements SurfaceInstance {
 	 * Whether to cleanup the deck on quit
 	 */
 	#shouldCleanupOnQuit = true
+
+	readonly #tintedDraws = new TintedDraws(async (signal, drawProps) => this.#drawControl(signal, drawProps))
 
 	/**
 	 * Whether the TCP connection has been lost
@@ -163,6 +166,8 @@ export class StreamDeckWrapper implements SurfaceInstance {
 		if (this.#tcpDisconnected) throw new Error('StreamDeck disconnected while initialising')
 	}
 	async close(): Promise<void> {
+		await this.#tintedDraws.forget()
+
 		if (!this.#shouldCleanupOnQuit) return
 
 		await this.#deck.resetToLogo().catch(() => null)
@@ -184,9 +189,16 @@ export class StreamDeckWrapper implements SurfaceInstance {
 		await this.#deck.setBrightness(percent)
 	}
 	async blank(): Promise<void> {
+		await this.#tintedDraws.forget()
 		await this.#deck.clearPanel()
 	}
 	async draw(signal: AbortSignal, drawProps: SurfaceDrawProps): Promise<void> {
+		await this.#tintedDraws.draw(signal, drawProps)
+	}
+	onVariableValue(name: string, value: unknown): void {
+		if (name === 'tint') this.#tintedDraws.setTint(value)
+	}
+	async #drawControl(signal: AbortSignal, drawProps: SurfaceDrawProps): Promise<void> {
 		const control = this.#deck.CONTROLS.find((control) => {
 			if (getControlId(control) === drawProps.controlId) return true
 
@@ -355,6 +367,8 @@ export class StreamDeckWrapper implements SurfaceInstance {
 		}
 	}
 	async showStatus(signal: AbortSignal, cardGenerator: CardGenerator): Promise<void> {
+		await this.#tintedDraws.forget()
+
 		const fillPanelDimensions = this.#deck.calculateFillPanelDimensions()
 		const lcdSegments = this.#deck.CONTROLS.filter(
 			(c): c is StreamDeckLcdSegmentControlDefinition => c.type === 'lcd-segment',
